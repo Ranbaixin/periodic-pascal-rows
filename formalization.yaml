@@ -1,0 +1,95 @@
+version: "v0.4"
+project:
+  name: "A reflection bound for periodic selections in odd Pascal rows"
+  description: "For a positive period q and a fixed real fraction ρ strictly between zero and one other than one half, put k=floor(q/2), r=q mod 2 and c=ceil(q/2). At most (2^r·3^k−2^k−1)(c−1) odd Pascal rows have a union of residue classes modulo q of weight ρ times the row total. The classes may vary from row to row. An integer formulation treats quarter weights."
+  authors: ["Ranbaixin"]
+  responsible_maintainers: ["Ranbaixin"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A10", "11B65"]
+sources:
+  - title: "A397501 research note"
+    type: "other"
+    authors: ["Ranbaixin"]
+    relationship: "adapts"
+    location: "https://github.com/Ranbaixin/open-math-agents/tree/9bf3bf393397dbf44c882ff53d8632a4b7dc38e0/research/oeis-a397501"
+    note: "Extends the ExpZeros, Spectral and Periodic modules. The original machine proof has a larger bound. The new targets use the reflection-invariant subspace and the exclusion of one-sided selections."
+  - title: "An explicit cutoff for periodic blocks in odd Pascal rows"
+    type: "other"
+    authors: ["Ranbaixin"]
+    relationship: "adapts"
+    location: "https://github.com/Ranbaixin/open-math-agents/blob/9bf3bf393397dbf44c882ff53d8632a4b7dc38e0/research/oeis-a397501/Threshold.md"
+    note: "The final section counts reflection patterns, excluding only two. This version excludes 2^floor(q/2)+1 patterns after taking complements when needed."
+  - title: "OEIS A397501"
+    authors: ["Felix Huber"]
+    type: "other"
+    relationship: "background"
+    location: "https://oeis.org/A397501/internal"
+    note: "Motivates the quarter-weight case. The partition conjecture remains outside the scope."
+  - title: "A note on Ramus' identity and associated recursion relations"
+    type: "paper"
+    authors: ["Charles S. Kahane"]
+    relationship: "background"
+    location: "https://www.fq.math.ca/Papers1/46_47-1/Kahane_12-08.pdf"
+    note: "The opening identity describes sums in arithmetic progressions."
+  - title: "A matrix variation on Ramus's identity for lacunary sums of binomial coefficients"
+    type: "paper"
+    authors: ["John Blythe Dobson"]
+    relationship: "background"
+    location: "https://arxiv.org/abs/1610.09361"
+    note: "Related circulant matrix representations."
+  - title: "Linear recurrences and asymptotic behavior of exponential sums of symmetric Boolean functions"
+    type: "paper"
+    authors: ["Francis N. Castro", "Luis A. Medina"]
+    relationship: "background"
+    location: "https://arxiv.org/pdf/1101.4682#page=4"
+    note: "Theorem 3.1 on periodic signed sums."
+  - title: "Zeros of exponential function"
+    type: "other"
+    relationship: "background"
+    location: "https://mathoverflow.net/questions/83999/zeros-of-exponential-function"
+    note: "Noam D. Elkies gives the classical zero count by repeated applications of Rolle's theorem."
+related_formalizations:
+  - id: "https://github.com/Ranbaixin/open-math-agents/tree/9bf3bf393397dbf44c882ff53d8632a4b7dc38e0/research/oeis-a397501"
+    relationship: "builds-on"
+    note: "The same project previously formalized weaker counts for general ratios and quarter weights. This repository contains the full proof, including the exponential and spectral lemmas."
+status:
+  scope: "An exact finite set of exceptional row indices with an explicit cardinality bound, for general ratios and in natural arithmetic for quarters."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: A397501Periodic.reflected_ratio_rows_card_le
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: comparator.json
+    - declaration: A397501Periodic.reflected_quarter_rows_card_le
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: "Codex developed the original proof, found the one-sided exclusion and formalized the strengthened reflection argument in Lean 4.35 with pinned Mathlib. The individual comparison statements were split from the proofs."
+  notes: "Ranbaixin directs and maintains the project."
+fidelity:
+  divergences: "The index is m for odd row 2m+1. A Boolean function on the residue ring specifies the selected classes. The targets sharpen the earlier paper and Lean bounds. The effective cutoff and the unrestricted partition problem are outside these targets."
+review:
+  status: self-assessed
+  notes: "Local compilation and axiom checks for the solution. The separate challenge has two intentional placeholders."
+alignment:
+  namespace: A397501Periodic
+  statements:
+    - source: "README.md, section 1, counting exceptional rows"
+      lean: A397501Periodic.reflected_ratio_rows_card_le
+      module: Solution
+      status: proved
+    - source: "README.md, section 2, quarter weights"
+      lean: A397501Periodic.reflected_quarter_rows_card_le
+      module: Solution
+      status: proved
