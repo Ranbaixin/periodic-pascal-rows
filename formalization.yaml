@@ -54,6 +54,9 @@ related_formalizations:
   - id: "https://github.com/Ranbaixin/open-math-agents/tree/9bf3bf393397dbf44c882ff53d8632a4b7dc38e0/research/oeis-a397501"
     relationship: "builds-on"
     note: "The same project previously formalized weaker counts for general ratios and quarter weights. This repository contains the full proof, including the exponential and spectral lemmas."
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/255801"
+    relationship: "other"
+    note: "The earlier reduction studies necessary congruences for partitions of odd Pascal rows. This project bounds the number of exceptional rows for a fixed period and weight fraction."
 status:
   scope: "An exact finite set of exceptional row indices with an explicit cardinality bound, for general ratios and in natural arithmetic for quarters."
   sorry_count: 0
